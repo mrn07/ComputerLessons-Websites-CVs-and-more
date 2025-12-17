@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Websites, CVs, Coding Services</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* PAGE */
+body {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  padding: 2vh;
+  overflow-x: hidden; /* no horizontal scroll */
+  display: flex;
+  justify-content: center;
+}
+
+/* DOWNLOAD BUTTON */
+.download-btn {
+  position: fixed;
+  top: 2vh;
+  right: 2vw;
+  padding: 1.2vh 1.8vw;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 0.6vh;
+  font-size: clamp(1.8vh, 1.5vw, 2.2vh);
+  cursor: pointer;
+  z-index: 1000;
+}
+
+/* CV CONTAINER */
+.cv {
+  display: flex;
+  flex-wrap: nowrap;
+  background: #ffffff;
+  box-shadow: 0 2vh 5vh rgba(0,0,0,0.3);
+  border-radius: 1.5vh;
+  max-width: 794px; /* A4 width */
+  width: 95%; /* fluid up to max-width */
+  overflow-x: hidden;
+  padding: clamp(1vh, 2vw, 3vh);
+}
+
+/* LEFT COLUMN */
+.left {
+  flex: 0 0 32%;
+  padding: clamp(2vh, 2vw, 3vh) clamp(1vw, 2vw, 2vw);
+  background: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+}
+
+/* RIGHT COLUMN */
+.right {
+  flex: 1 1 68%;
+  padding: clamp(2vh, 2vw, 3vh) clamp(1vw, 2vw, 3vw);
+}
+
+/* PROFILE */
+.profile {
+  text-align: center;
+}
+
+.profile img {
+  width: clamp(10vh, 15vw, 14vh);
+  height: clamp(10vh, 15vw, 14vh);
+  border-radius: 50%;
+  object-fit: cover;
+  cursor: pointer;
+  transition: transform 0.4s ease;
+}
+
+.profile img.enlarged {
+  transform:translate(calc(20vh - 50% ), calc(20vh - 50%)) scale(2.6);
+  position: relative;
+  z-index: 10;
+}
+
+/* TEXT */
+h1 {
+  font-size: clamp(2vh, 3vw, 3.2vh);
+  margin: 1.5vh 0 0.5vh;
+  color: #0f172a;
+  word-break: break-word;
+}
+
+h2 {
+  font-size: clamp(1.6vh, 2.5vw, 2.2vh);
+  color: #475569;
+  letter-spacing: 0.2vh;
+  margin-bottom: 3vh;
+  word-break: break-word;
+}
+
+h3 {
+  font-size: clamp(1.8vh, 2.2vw, 2.4vh);
+  margin-top: 2vh;
+  padding-bottom: 0.5vh;
+  border-bottom: 0.2vh solid #0f172a;
+  color: #0f172a;
+}
+
+p, li {
+  font-size: clamp(1.5vh, 2vw, 2vh);
+  line-height: clamp(2vh, 2.8vw, 2.8vh);
+  color: #333;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+ul {
+  padding-left: 1.5vw;
+}
+
+/* TAGS */
+.tag {
+  display: inline-block;
+  background: #000;
+  color: #fff;
+  padding: clamp(0.15vh, 0.4vw, 0.3vh) clamp(0.4vw, 0.8vw, 0.6vw);
+  border-radius: 0.4vh;
+  font-size: clamp(1.2vh, 1.5vw, 1.8vh);
+  margin: 0.3vh 0.3vw 0 0;
+  word-break: break-word;
+}
+
+/* LINKS */
+a {
+  color: #000;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+.field-error {
+  color: white;
+  display: none;
+  font-size: 0.8rem;
+  position: fixed;
+  top: 8vh;
+  right: 2vh;
+  background-color: red;
+  padding: 2px;
+  
+
+}
+
+
+</style>
+</head>
+
+<body>
+
+<button class="download-btn" id="downloadBtn" onclick="downloadError()">Download PDF</button>
+<div class="field-error" id="btn-error"></div>
+
+<div class="cv" id="cv">
+
+  <!-- LEFT -->
+  <div class="left">
+    <div class="profile">
+      <img src="profile.jpg" alt="Profile">
+      <h1>Nyasha Mutimbanyoka</h1>
+      <h2>WEB DEVELOPER & CODING TUTOR</h2>
+    </div>
+
+    <h3>Contact</h3>
+    <p>Zimbabwe</p>
+    <p>Phone: <a href="tel:+263778658230">+263 778 658 230</a></p>
+    <p>Email: <a href="mailto:nmutimbanyoka07@gmail.com">nmutimbanyoka07@gmail.com</a></p>
+    <p>WhatsApp: <a href="https://wa.me/263778658230" target="_blank">Chat on WhatsApp</a></p>
+
+    <h3>Tools & Software</h3>
+    <ul>
+      <li>VS Code, GitHub, Chrome DevTools</li>
+      <li>Microsoft Office Suite</li>
+      <li>Canva, Figma</li>
+    </ul>
+
+    <h3>Skills</h3>
+    <span class="tag">HTML</span>
+    <span class="tag">CSS</span>
+    <span class="tag">JavaScript</span>
+    <span class="tag">Responsive Design</span>
+    <span class="tag">GitHub Pages</span>
+
+    <h3>Who I Help</h3>
+    <ul>
+      <li>Students</li>
+      <li>Job Seekers</li>
+      <li>Small Businesses</li>
+      <li>Individuals</li>
+    </ul>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <h3>What I Do</h3>
+    <p>
+      I help individuals, students, and small businesses by building modern
+      websites, teaching coding skills, and creating professional CVs.
+      My goal is to make technology simple, affordable, and useful for everyone.
+    </p>
+
+    <h3>Services I Offer</h3>
+    
+
+    <p><strong>Website Design & Development</strong></p>
+    <ul>
+      <li>Personal websites & portfolios</li>
+      <li>Business & service websites</li>
+      <li>Responsive mobile-friendly designs</li>
+    </ul>
+
+    <p><strong>Coding Lessons & Tutoring</strong></p>
+    <ul>
+      <li>Beginner-friendly HTML, CSS & JavaScript</li>
+      <li>One-on-one or group lessons</li>
+      <li>Practical real-world projects</li>
+    </ul>
+
+    <p><strong>CV & Portfolio Creation</strong></p>
+    <ul>
+      <li>Professional CV design (PDF & online)</li>
+      <li>GitHub-hosted CVs</li>
+      <li>Job-ready layouts</li>
+    </ul>
+
+    <h3>Why Choose Me</h3>
+    <ul>
+      <li>Clear explanations – no jargon</li>
+      <li>Clear communication and support</li>
+      <li>Fast and simple websites</li>
+      <li>Affordable and practical solutions</li>
+      <li>Focused on real results</li>
+      <li>Clean and reliable code</li>
+    </ul>
+  </div>
+
+</div>
+
+<script>
+// Image zoom
+const profileImg = document.querySelector('.profile img');
+profileImg.addEventListener('click', e => {
+  e.stopPropagation();
+  profileImg.classList.toggle('enlarged');
+});
+document.addEventListener('click', () => {
+  profileImg.classList.remove('enlarged');
+});
+
+// Disabled PDF download
+let downloadErrorTimeout;
+function downloadError() {
+  const error = document.getElementById("btn-error");
+  clearTimeout(downloadErrorTimeout);
+  error.textContent = "Download disabled on this version.";
+  error.style.display = "block";
+  downloadErrorTimeout = setTimeout(() =>{
+    error.style.display = "none";
+    error.textContent = "";
+  }, 3000);
+
+  
+}
+
+</script>
+
+</body>
+</html>
